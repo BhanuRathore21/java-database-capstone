@@ -1,4 +1,3 @@
-cat << 'EOF' > user_stories.md
 # User Story Template
 
 **Title:**
@@ -40,4 +39,3 @@ _As a [user role], I want [feature/goal], so that [reason]_
 4. **Mark Unavailability:** As a doctor, I want to mark my unavailability to inform patients only of the available slots.
 5. **Update Profile:** As a doctor, I want to update my profile with specialization and contact information so that patients have up-to-date information.
 6. **View Patient Details:** As a doctor, I want to view the patient details for upcoming appointments so that I can be prepared.
-EOF

@@ -42,14 +42,14 @@ Stores registered patient accounts and contact details.
 ### 4. `appointments`
 Tracks 1-hour consultation bookings between patients and doctors.
 - `appointment_id` `BIGINT` PRIMARY KEY AUTO_INCREMENT — unique booking identifier
-- `patient_id` `BIGINT` NOT NULL — FK referencing `patients(patient_id)` (`ON DELETE CASCADE`)
+- `patient_id` `BIGINT` NOT NULL — FK referencing `patients(patient_id)` (`ON DELETE RESTRICT`) to preserve visit history
 - `doctor_id` `BIGINT` NOT NULL — FK referencing `doctors(doctor_id)` (`ON DELETE RESTRICT`)
 - `appointment_start` `DATETIME` NOT NULL — start of the 1-hour slot
 - `appointment_end` `DATETIME` NOT NULL — end of the 1-hour slot
 - `status` `VARCHAR(20)` NOT NULL DEFAULT 'BOOKED' — allowed values: `BOOKED`, `COMPLETED`, `CANCELLED`
 - `notes` `VARCHAR(500)` NULL
 - `created_at` `TIMESTAMP` NOT NULL DEFAULT CURRENT_TIMESTAMP
-- `UNIQUE (doctor_id, appointment_start)` — prevents double-booking the same doctor at the same time
+- `UNIQUE (doctor_id, appointment_start)` — prevents double-booking the same doctor at the same start time
 
 <!-- Design decision: Separating doctors, patients, and admins normalizes authentication data, while foreign keys in appointments guarantee every booking links to real users. Keeping password hashes solely in MySQL isolates sensitive credentials from clinical documents. -->
 

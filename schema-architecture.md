@@ -1,4 +1,3 @@
-cat << 'EOF' > schema-architecture.md
 # Smart Clinic Management System — Architecture Design
 
 ## Section 1: Architecture summary
@@ -12,4 +11,3 @@ This Spring Boot application uses both MVC and REST controllers. Thymeleaf templ
 5. Repositories interact with the underlying database engines: MySQL for structured relational tables and MongoDB for nested document collections.
 6. Database rows and documents are bound to Java model classes using JPA @Entity models for MySQL and @Document models for MongoDB.
 7. In MVC flows, bound models populate Thymeleaf templates for the browser; in REST flows, models or DTOs are serialized to JSON in the HTTP response.
-EOF

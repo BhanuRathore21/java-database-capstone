@@ -1,0 +1,6 @@
+com/smartclinic/model/Admin.class
+com/smartclinic/model/Patient.class
+com/smartclinic/SmartClinicApplication.class
+com/smartclinic/model/Prescription.class
+com/smartclinic/model/Appointment.class
+com/smartclinic/model/Doctor.class

@@ -6,17 +6,17 @@ DELIMITER //
 CREATE PROCEDURE GetDailyAppointmentReportByDoctor(IN report_date DATE)
 BEGIN
     SELECT
-        d.doctor_id,
+        d.id,
         d.full_name AS doctor_name,
         d.specialty,
-        COUNT(a.appointment_id) AS total_appointments,
+        COUNT(a.id) AS total_appointments,
         SUM(CASE WHEN a.status = 1 THEN 1 ELSE 0 END) AS completed_count,
         SUM(CASE WHEN a.status = 2 THEN 1 ELSE 0 END) AS cancelled_count
     FROM doctors d
     LEFT JOIN appointments a
-        ON a.doctor_id = d.doctor_id
+        ON a.doctor_id = d.id
        AND DATE(a.appointment_time) = report_date
-    GROUP BY d.doctor_id, d.full_name, d.specialty
+    GROUP BY d.id, d.full_name, d.specialty
     ORDER BY total_appointments DESC, d.full_name ASC;
 END //
 
@@ -27,17 +27,17 @@ CREATE PROCEDURE GetDoctorWithMostPatientsByMonth(
 )
 BEGIN
     SELECT
-        d.doctor_id,
+        d.id,
         d.full_name AS doctor_name,
         d.specialty,
         COUNT(DISTINCT a.patient_id) AS unique_patients,
-        COUNT(a.appointment_id) AS total_appointments
+        COUNT(a.id) AS total_appointments
     FROM appointments a
-    JOIN doctors d ON d.doctor_id = a.doctor_id
+    JOIN doctors d ON d.id = a.doctor_id
     WHERE YEAR(a.appointment_time) = report_year
       AND MONTH(a.appointment_time) = report_month
       AND a.status IN (0, 1)
-    GROUP BY d.doctor_id, d.full_name, d.specialty
+    GROUP BY d.id, d.full_name, d.specialty
     ORDER BY unique_patients DESC, total_appointments DESC
     LIMIT 1;
 END //
@@ -46,16 +46,16 @@ END //
 CREATE PROCEDURE GetDoctorWithMostPatientsByYear(IN report_year INT)
 BEGIN
     SELECT
-        d.doctor_id,
+        d.id,
         d.full_name AS doctor_name,
         d.specialty,
         COUNT(DISTINCT a.patient_id) AS unique_patients,
-        COUNT(a.appointment_id) AS total_appointments
+        COUNT(a.id) AS total_appointments
     FROM appointments a
-    JOIN doctors d ON d.doctor_id = a.doctor_id
+    JOIN doctors d ON d.id = a.doctor_id
     WHERE YEAR(a.appointment_time) = report_year
       AND a.status IN (0, 1)
-    GROUP BY d.doctor_id, d.full_name, d.specialty
+    GROUP BY d.id, d.full_name, d.specialty
     ORDER BY unique_patients DESC, total_appointments DESC
     LIMIT 1;
 END //
